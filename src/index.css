@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-mood='obsidian'] {
+  --bg: #070709;
+  --bg-elevated: #0e0e12;
+  --surface: rgba(14, 14, 18, 0.62);
+  --surface-strong: rgba(14, 14, 18, 0.88);
+  --ink: #f2efe9;
+  --muted: #908d84;
+  --accent: #e8a84b;
+  --accent-soft: rgba(232, 168, 75, 0.14);
+  --border: rgba(242, 239, 233, 0.11);
+  --border-strong: rgba(242, 239, 233, 0.24);
+  --grid-line: rgba(242, 239, 233, 0.035);
+  --selection-bg: rgba(232, 168, 75, 0.28);
+  --selection-ink: #ffffff;
+}
+
+[data-mood='slate'] {
+  --bg: #070c14;
+  --bg-elevated: #0c1420;
+  --surface: rgba(10, 18, 30, 0.64);
+  --surface-strong: rgba(10, 18, 30, 0.9);
+  --ink: #edf2f7;
+  --muted: #8498b0;
+  --accent: #68b5ff;
+  --accent-soft: rgba(104, 181, 255, 0.14);
+  --border: rgba(237, 242, 247, 0.11);
+  --border-strong: rgba(237, 242, 247, 0.26);
+  --grid-line: rgba(104, 181, 255, 0.045);
+  --selection-bg: rgba(104, 181, 255, 0.28);
+  --selection-ink: #ffffff;
+}
+
+[data-mood='alabaster'] {
+  --bg: #eceae4;
+  --bg-elevated: #e2dfd7;
+  --surface: rgba(236, 234, 228, 0.68);
+  --surface-strong: rgba(242, 240, 235, 0.92);
+  --ink: #141416;
+  --muted: #5a5955;
+  --accent: #b8532a;
+  --accent-soft: rgba(184, 83, 42, 0.12);
+  --border: rgba(20, 20, 22, 0.12);
+  --border-strong: rgba(20, 20, 22, 0.28);
+  --grid-line: rgba(20, 20, 22, 0.045);
+  --selection-bg: rgba(184, 83, 42, 0.2);
+  --selection-ink: #141416;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.6s ease, color 0.6s ease;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-ink);
+  }
+}
+
+/* Editorial grain & subtle architectural grid */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  opacity: 0.032;
+  background-image: radial-gradient(var(--ink) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--border-strong);
+}
+
+.glass-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+
+/* Minimal custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
